@@ -1,4 +1,4 @@
-# RAINLINE — early playable build v0.1
+# RAINLINE — early playable build v0.2
 
 A coded, real-time game prototype developed after the original wet-road study. The original screen-based prototype remains at the repository root. This version is a separate work in progress at `playable/`.
 
@@ -46,4 +46,10 @@ Next: refine road/exit geometry and vehicle behavior, add more varied scenes, re
 Buildless HTML, CSS, JavaScript, and Canvas 2D. No external assets or libraries; visuals are drawn in code. A fixed-step simulation updates movement separately from rendering. A read-only `window.rainline.snapshot()` supports QA. All session state stays in memory and resets on reload.
 
 The source can be opened directly as `index.html`, served locally, or hosted on GitHub Pages. Student project: Mustafa Hasan, GEM 380 Interaction Design Workshop.
+
+## Version 0.2: visual and traffic pass
+
+Detailed sedan/SUV/truck bodies now include glass, mirrors, tires, lamps, panel lines, and wet-road spray. Seven additional moving vehicles per scene provide traffic context; their deterministic starting gaps keep the immediate passing lane genuinely usable. They use the same contact detection as task vehicles.
+
+Contact stops the attempt and shows a brief impact response, debris, tire-area haze, and visible body damage before clue–reason–action feedback. Reduced-motion mode removes shake and moving particles. These are illustrative game effects, not a crash reconstruction. The original participants did not test these effects. Adding them is the designer's interpretation; extra visual detail is not evidence of learning or simulator validity. The original three goals and research limitations remain unchanged.
 
