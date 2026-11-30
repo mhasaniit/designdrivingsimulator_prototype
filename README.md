@@ -3,7 +3,13 @@
 **Course:** GEM 380 Interaction Design Workshop Research/Design Project  
 **Study title:** Wet-Road Driving Simulator: Feedback and Safer Decision-Making
 
-[Play the prototype](https://mhasaniit.github.io/designdrivingsimulator_prototype/)
+[Play the original screen prototype](https://mhasaniit.github.io/designdrivingsimulator_prototype/)
+
+## New: coded playable build (work in progress)
+
+[Play RAINLINE v0.1](https://mhasaniit.github.io/designdrivingsimulator_prototype/playable/) · [Source and research connections](playable/README.md)
+
+This separate game was built after the original study analysis. It uses a real-time game loop with steering, braking, acceleration, moving traffic, contact detection, and the three main road prompts. It is an early design response to the findings, not a completed or validated simulator. It was not tested with the participants in the original study. The documentation below describes the original screen-based prototype.
 
 ## What is this study about?
 
