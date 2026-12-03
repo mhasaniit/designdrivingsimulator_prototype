@@ -1,4 +1,4 @@
-# RAINLINE — early playable build v0.2
+# RAINLINE — early playable build v3.0
 
 A coded, real-time game prototype developed after the original wet-road study. The original screen-based prototype remains at the repository root. This version is a separate work in progress at `playable/`.
 
@@ -43,13 +43,18 @@ Next: refine road/exit geometry and vehicle behavior, add more varied scenes, re
 
 ## Implementation
 
-Buildless HTML, CSS, JavaScript, and Canvas 2D. No external assets or libraries; visuals are drawn in code. A fixed-step simulation updates movement separately from rendering. A read-only `window.rainline.snapshot()` supports QA. All session state stays in memory and resets on reload.
+Buildless HTML, CSS, JavaScript, and Canvas 2D. Original image assets and a generated background are rendered in Canvas; no external game libraries are used. A fixed-step simulation updates movement separately from rendering. A read-only `window.rainline.snapshot()` supports QA. All session state stays in memory and resets on reload.
 
 The source can be opened directly as `index.html`, served locally, or hosted on GitHub Pages. Student project: Mustafa Hasan, GEM 380 Interaction Design Workshop.
 
-## Version 0.2: visual and traffic pass
+## Version 3.0: original BMW artwork and tested rule fixes
 
-Detailed sedan/SUV/truck bodies now include glass, mirrors, tires, lamps, panel lines, and wet-road spray. Seven additional moving vehicles per scene provide traffic context; their deterministic starting gaps keep the immediate passing lane genuinely usable. They use the same contact detection as task vehicles.
+The BMW sedan and truck are drawn as clipped image sprites using exact pixels from the original generated `highway-follow-evening.webp` artwork. These are image sprites, not licensed or fully rotatable BMW 3D models. A new clean background plate was generated from that same scene with the built-in image tool; the prompt removed vehicles and dashboard while preserving the rainy mountain/lake setting. Canvas draws moving road markings, image-based vehicles, spray, and contact effects over that scenery.
 
-Contact stops the attempt and shows a brief impact response, debris, tire-area haze, and visible body damage before clue–reason–action feedback. Reduced-motion mode removes shake and moving particles. These are illustrative game effects, not a crash reconstruction. The original participants did not test these effects. Adding them is the designer's interpretation; extra visual detail is not evidence of learning or simulator validity. The original three goals and research limitations remain unchanged.
+Participant connections: passing-space confusion informs clear lane occupancy; the repeated-braking comment and 7/12 too-easy ratings inform three varied goals; the 11/12 versus 6/12 feedback contrast informs clue–reason–action explanations. P13/P14 questions about unavailable setup choices inform the direct one-vehicle, fixed-rain/dusk setup. These are design interpretations of the original evidence, not results from a new test.
 
+Rule fixes: the first goal requires actual braking; coasting alone cannot pass it. A pass requires returning within road bounds and holding the lane briefly. Contact requires overlap with an actual vehicle; moving toward a blocked lane is no longer treated as an immediate pre-contact crash. Inputs track separate keys and pointers, with cancellation on pause/blur; brake overrides throttle. Invalid time steps are ignored, large steps are bounded. Skipping a failed goal is explicitly labelled and never counted as completed. Seven background vehicles per scene leave the intended passing gap open.
+
+Verification: 17 deterministic model checks cover all three successful goals, contact, blocked-lane contact, early/fast/missed exits, road boundaries, invalid timing, conflicting controls, stopping/restarting, speed limits, and ambient traffic. Browser QA checks the live artwork, input response, pause/retry and contact feedback. No new participant evaluation or real-world validation has been completed.
+
+The live code uses ../highway-follow-evening.webp from the original repository root. The offline ZIP includes that file at its root and the game under playable/. Open playable/index.html. assets-data.js embeds the generated road plate. Source image is inherited from the supplied prototype, not evidence of BMW endorsement.
