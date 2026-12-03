@@ -49,7 +49,7 @@ The source can be opened directly as `index.html`, served locally, or hosted on 
 
 ## Version 3.0: original BMW artwork and tested rule fixes
 
-The BMW sedan and truck are drawn as clipped image sprites using exact pixels from the original generated `highway-follow-evening.webp` artwork. These are image sprites, not licensed or fully rotatable BMW 3D models. A new clean background plate was generated from that same scene with the built-in image tool; the prompt removed vehicles and dashboard while preserving the rainy mountain/lake setting. Canvas draws moving road markings, image-based vehicles, spray, and contact effects over that scenery.
+The truck uses a clipped sprite from the original generated `highway-follow-evening.webp` artwork. The BMW uses a new direct rear-view sprite generated from that reference so player and traffic cars face straight along the road. These are image sprites, not licensed or fully rotatable BMW 3D models. A new clean background plate was generated from that same scene with the built-in image tool; the prompt removed vehicles and dashboard while preserving the rainy mountain/lake setting. Canvas draws moving road markings, image-based vehicles, spray, and contact effects over that scenery.
 
 Participant connections: passing-space confusion informs clear lane occupancy; the repeated-braking comment and 7/12 too-easy ratings inform three varied goals; the 11/12 versus 6/12 feedback contrast informs clue–reason–action explanations. P13/P14 questions about unavailable setup choices inform the direct one-vehicle, fixed-rain/dusk setup. These are design interpretations of the original evidence, not results from a new test.
 
@@ -58,3 +58,5 @@ Rule fixes: the first goal requires actual braking; coasting alone cannot pass i
 Verification: 17 deterministic model checks cover all three successful goals, contact, blocked-lane contact, early/fast/missed exits, road boundaries, invalid timing, conflicting controls, stopping/restarting, speed limits, and ambient traffic. Browser QA checks the live artwork, input response, pause/retry and contact feedback. No new participant evaluation or real-world validation has been completed.
 
 The live code uses ../highway-follow-evening.webp from the original repository root. The offline ZIP includes that file at its root and the game under playable/. Open playable/index.html. assets-data.js embeds the generated road plate. Source image is inherited from the supplied prototype, not evidence of BMW endorsement.
+
+Orientation correction: the three-quarter BMW crop made cars look sideways. The built-in image tool generated a symmetric, straight rear view matching the black sedan, wet finish, BMW badge and red taillights. Its transparent sprite is embedded in bmw-rear-data.js. Gameplay rules and study results are unchanged.
